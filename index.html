@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minuteman Press Spartanburg | Print Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Local print shop in Spartanburg, SC offering business cards, color copies, and custom printing." />
+  <style>
+    :root {
+      --green: #0b7a3b;
+      --orange: #f58220;
+      --dark: #1f2933;
+      --light: #f7f9fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #ffffff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--green), var(--dark));
+      color: #fff;
+      padding: 4rem 2rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 540px;
+    }
+
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .hero-rating span.stars {
+      color: #ffd700;
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .hero-card dl {
+      font-size: 0.95rem;
+    }
+
+    .hero-card dt {
+      font-weight: 600;
+      margin-top: 0.6rem;
+    }
+
+    .hero-card dd {
+      margin-left: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 1.3rem;
+      border: 1px solid #e1e4ea;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--green);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .pill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill-list li {
+      font-size: 0.85rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: #eef3f9;
+      color: #4b5563;
+    }
+
+    .contact-card {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 1.3rem;
+      border: 1px solid #e1e4ea;
+      font-size: 0.95rem;
+    }
+
+    .contact-card p {
+      margin-bottom: 0.4rem;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .hours-table td {
+      padding: 0.25rem 0;
+    }
+
+    .hours-table td:first-child {
+      width: 35%;
+      color: #6b7280;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #166534;
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #9ca3af;
+      padding: 1.8rem 2rem;
+      margin-top: 1rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner,
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 0.8rem 1.2rem;
+      }
+
+      .hero {
+        padding: 3rem 1.5rem;
+      }
+
+      main {
+        padding: 2.5rem 1.5rem 2rem;
+      }
+
+      nav {
+        display: none; /* simple mobile: hide nav links */
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <span></span>
+        Minuteman Press Spartanburg
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Local Print Shop in Spartanburg, SC</h1>
+          <p>
+            Minuteman Press Spartanburg provides fast, professional printing—from business cards and color copies
+            to custom marketing materials—for businesses, schools, and organizations across the Upstate.
+          </p>
+
+          <div class="hero-rating">
+            <span class="stars">★★★★★</span>
+            <span>Rated 4.8 / 5 from 114 Google reviews</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:18645420400">Call (864) 542‑0400</a>
+            <a class="btn btn-outline" href="https://spartan.minutemanpress.com" target="_blank" rel="noopener">
+              Visit Online Ordering
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Print shop details</h2>
+          <dl>
+            <dt>Address</dt>
+            <dd>1023 Fernwood Glendale Rd<br />Spartanburg, SC 29307</dd>
+
+            <dt>Phone</dt>
+            <dd><a href="tel:18645420400" style="color:#fff;text-decoration:underline;">(864) 542‑0400</a></dd>
+
+            <dt>Hours</dt>
+            <dd>Open today · Closes 5:00 PM</dd>
+
+            <dt>Services</dt>
+            <dd>Business cards · Color copying · Custom printing · Delivery available</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+  <main>
+    <section id="services">
+      <h2>Printing & design services</h2>
+      <p style="margin-bottom:1.2rem;font-size:0.98rem;">
+        Whether you need a quick reprint or a full marketing campaign, we offer a wide range of print solutions
+        with fast turnaround and attentive service.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Business cards</h3>
+          <p>
+            High‑quality business cards with a variety of paper stocks, finishes, and quantities. Perfect for
+            networking, events, and everyday use.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>Color copies & flyers</h3>
+          <p>
+            Full‑color copies, flyers, and handouts for promotions, events, and office needs—printed quickly and
+            accurately.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>Brochures & marketing materials</h3>
+          <p>
+            Professionally printed brochures, rack cards, and leave‑behind pieces to help you tell your story and
+            grow your brand.
+          </p>
+        </div>
+        <div class="service-card">
+          <h3>Custom printing & more</h3>
+          <p>
+            From letterhead and envelopes to posters, forms, and specialty items—ask about custom projects and
+            delivery options.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="two-column">
+        <div>
+          <h2>About Minuteman Press Spartanburg</h2>
+          <p style="margin-bottom:0.8rem;font-size:0.98rem;">
+            We’re a locally owned and operated print shop serving Spartanburg and the surrounding communities.
+            Our team focuses on clear communication, dependable turnaround times, and consistent print quality.
+          </p>
+          <p style="font-size:0.95rem;">
+            Whether you’re a small business, nonprofit, school, or individual, we’ll help you choose the right
+            materials and finishes for your project—and make sure it looks great when it’s in your hands.
+          </p>
+
+          <ul class="pill-list">
+            <li>Local ownership</li>
+            <li>Fast turnaround</li>
+            <li>Business‑friendly pricing</li>
+            <li>Delivery available</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Why customers choose us</h2>
+          <p style="font-size:0.95rem;">
+            With a 4.8‑star rating and over 100 reviews, customers consistently mention our friendly staff,
+            attention to detail, and willingness to go the extra mile on rush jobs and custom requests.
+          </p>
+          <div class="badge">
+            <span>★</span>
+            <span>4.8 / 5 Google rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact & location</h2>
+      <div class="two-column">
+        <div class="contact-card">
+          <p><strong>Phone:</strong> <a href="tel:18645420400">(864) 542‑0400</a></p>
+          <p><strong>Address:</strong><br />1023 Fernwood Glendale Rd<br />Spartanburg, SC 29307</p>
+          <p><strong>Email:</strong> (add your preferred email here)</p>
+
+          <a class="map-link"
+             href="https://www.google.com/maps/search/?api=1&query=Minuteman+Press+Spartanburg"
+             target="_blank"
+             rel="noopener">
+            Open in Google Maps
+          </a>
+        </div>
+
+        <div>
+          <p style="font-size:0.95rem;margin-bottom:0.4rem;"> <strong>Hours</strong></p>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Thursday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+            <tr><td>Saturday</td><td>Closed</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+
+          <p style="font-size:0.9rem;margin-top:0.7rem;color:#6b7280;">
+            Hours may vary on holidays—call ahead to confirm same‑day turnaround or rush jobs.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Minuteman Press Spartanburg. All rights reserved.</div>
+      <div>
+        Website content for local marketing purposes. Official site:
+        <a href="https://spartan.minutemanpress.com" target="_blank" rel="noopener">
+          spartan.minutemanpress.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
